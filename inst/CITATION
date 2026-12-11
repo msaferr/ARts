@@ -1,0 +1,12 @@
+citHeader("To cite the ARts package in publications, please use:")
+
+bibentry(
+  bibtype = "Manual",
+  title = "Multivariate Time Series Bootstrap with Acceptance-Rejection Sampling",
+  author = c(
+    person("Mafalda", "Sá Ferreira"),
+    person("Regina", "Bispo")
+  ),
+  year = "2026",
+  note = "R package version 0.1.0"
+)
