@@ -1,0 +1,22 @@
+Package: ARts
+Type: Package
+Title: Multivariate Time Series Bootstrap with Acceptance-Rejection Sampling
+Version: 0.1.0
+Authors@R: c(
+    person("Mafalda", "Sá Ferreira", email = "msm.ferreira@campus.fct.unl.pt", role = c("aut", "cre")),
+    person("Regina", "Bispo", email = "r.bispo@fct.unl.pt", role = "ctb"),
+    person("FCT, I.P.", role = "fnd", comment = c("under the scope of the projects UIDB/00297/2020, UIDP/00297/2020 (Center for Mathematics and Applications) and 2023.02525.BDANA.")))
+Description: Provides a multivariate moving block bootstrap procedure via an acceptance-rejection mechanism to generate multivariate bootstrap samples from a complex, unknown, parent multivariate time series distribution. Generated bootstrap samples preserve the autocorrelation, the cross-correlation, and the covariance structure of the original multivariate time series.
+License: GPL (>= 2)
+Encoding: UTF-8
+LazyData: true
+RoxygenNote: 7.3.3
+Depends: 
+    R (>= 3.5)
+Imports:
+    ggplot2,
+    stats,
+    utils
+Suggests: 
+    testthat (>= 3.0.0)
+Config/testthat/edition: 3
