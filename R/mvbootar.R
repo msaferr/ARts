@@ -26,7 +26,7 @@
 #'   (\code{max_candidates}); \code{"candidates"} generates a fixed number of candidates
 #'   and returns the accepted subset. Default is \code{"candidates"}.
 #' @param block_length A positive integer specifying the length of each block in
-#'   the Moving Block Bootstrap procedure.
+#'   the Moving Block Bootstrap procedure. Default is 10.
 #' @param n_samples A positive integer specifying the target number of
 #'   accepted samples in \code{"accepted"} mode, or the number of candidates
 #'   to generate in \code{"candidates"} mode.
@@ -88,12 +88,11 @@
 #' result <- mvbootar(
 #'   data = series,
 #'   mode = "candidates",
-#'   block_length = 16,
-#'   n_samples = 100,
-#'   max_lag = 96,
-#'   epsilon_acf = 0.4,
-#'   epsilon_ccf = 0.4,
-#'   epsilon_cov = 0.4
+#'   n_samples = 50,
+#'   max_lag = 16,
+#'   epsilon_acf = 0.6,
+#'   epsilon_ccf = 0.6,
+#'   epsilon_cov = 0.6
 #' )
 #'
 #'
@@ -106,7 +105,7 @@
 #'
 #' Shumway, R. H., & Stoffer, D. S. (2006). Time series analysis and its applications: with R examples. New York, NY: Springer New York.
 
-mvbootar <- function(data, bootstrap_method = "cases", fitted = NULL, mode = "candidates", block_length, n_samples, max_lag = 24, epsilon_acf = 0.05,
+mvbootar <- function(data, bootstrap_method = "cases", fitted = NULL, mode = "candidates", block_length = 10, n_samples, max_lag = 24, epsilon_acf = 0.05,
                      epsilon_ccf = 0.05, epsilon_cov = 0.05, max_candidates = 10000, seasonal_period=24, s.window="periodic", robust=TRUE,
                      limits = NULL, condition = NULL, ...) {
 

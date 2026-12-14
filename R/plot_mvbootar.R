@@ -25,28 +25,24 @@
 #' @return A ggplot object.
 #'
 #' @examples
-#' data("solar_and_wind_data")
-#' series <- solar_and_wind_data[, c("Price", "Solar", "Wind")]
+#' data("solar_and_wind_data_example")
+#' series <- solar_and_wind_data_example[, c("Price", "Solar", "Wind")]
 #'
-#' # Select one week
-#' series_week <- solar_and_wind_data[1:672, c("Price", "Solar", "Wind")]
-#' time_week <- solar_and_wind_data$Time[1:672]
 #'
 #' result <- mvbootar(
-#'   data = series_week,
+#'   data = series,
 #'   mode = "candidates",
-#'   block_length = 16,
-#'   n_samples = 100,
-#'   max_lag = 96,
-#'   epsilon_acf = 0.4,
-#'   epsilon_ccf = 0.4,
-#'   epsilon_cov = 0.4
+#'   n_samples = 50,
+#'   max_lag = 16,
+#'   epsilon_acf = 0.6,
+#'   epsilon_ccf = 0.6,
+#'   epsilon_cov = 0.6
 #' )
 #'
 #' plot_mvbootar(
 #'   samples = result$samples,
-#'   data = series_week,
-#'   time = time_week,
+#'   data = series,
+#'   time = solar_and_wind_data_example$Time,
 #'   variable = "Solar"
 #' )
 #'
