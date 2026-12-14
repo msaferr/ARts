@@ -9,7 +9,7 @@ mvbootar(
   bootstrap_method = "cases",
   fitted = NULL,
   mode = "candidates",
-  block_length,
+  block_length = 10,
   n_samples,
   max_lag = 24,
   epsilon_acf = 0.05,
@@ -47,7 +47,7 @@ accepted samples is obtained or the maximum candidates limit is reached
 and returns the accepted subset. Default is \code{"candidates"}.}
 
 \item{block_length}{A positive integer specifying the length of each block in
-the Moving Block Bootstrap procedure.}
+the Moving Block Bootstrap procedure. Default is 10.}
 
 \item{n_samples}{A positive integer specifying the target number of
 accepted samples in \code{"accepted"} mode, or the number of candidates
@@ -128,12 +128,11 @@ series <- solar_and_wind_data[, c("Price", "Solar", "Wind")]
 result <- mvbootar(
   data = series,
   mode = "candidates",
-  block_length = 16,
-  n_samples = 100,
-  max_lag = 96,
-  epsilon_acf = 0.4,
-  epsilon_ccf = 0.4,
-  epsilon_cov = 0.4
+  n_samples = 50,
+  max_lag = 16,
+  epsilon_acf = 0.6,
+  epsilon_ccf = 0.6,
+  epsilon_cov = 0.6
 )
 
 
